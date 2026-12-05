@@ -15,7 +15,6 @@
 <table><thead><tr><th>Guardrail 模型</th><th>标称参数量</th><th>权重开放</th><th>近30天下载量¹</th></tr></thead><tbody><tr><td>Llama Guard 3-8B<a class="refnum" href="#r11">[11]</a></td><td>8B</td><td>是</td><td>103,711</td></tr><tr><td>Llama Guard 3-1B<a class="refnum" href="#r17">[17]</a></td><td>1B</td><td>是</td><td>160,109</td></tr><tr class="selected"><td><b>Qwen3Guard-Gen-0.6B</b><a class="refnum" href="#r3">[3]</a></td><td>0.6B</td><td>是</td><td>90,442</td></tr><tr><td>Qwen3Guard-Stream-0.6B<a class="refnum" href="#r18">[18]</a></td><td>0.6B</td><td>是</td><td>3,314</td></tr><tr><td>Qwen3Guard-Gen-4B<a class="refnum" href="#r20">[20]</a></td><td>4B</td><td>是</td><td>14,612</td></tr><tr><td>Qwen3Guard-Gen-8B<a class="refnum" href="#r19">[19]</a></td><td>8B</td><td>是</td><td>52,609</td></tr></tbody></table>
 <p>在小型候选模型中，Llama Guard 3-1B 的下载量更高；Qwen3Guard-Gen-0.6B 参数更少。下载量可反映关注与使用情况，但不能直接代表实际生产部署量。vLLM 也提供 Gen-0.6B 的部署指南。<a class="refnum" href="#r5">[5]</a></p>
 <h3 id="integration-heading">Qwen3Guard 与 Llama Guard 系列的主模型集成统计表</h3>
-<p>统计范围为商业产品、官方推理系统和工程部署方案。表格按公开资料列出主模型与安全审查模型的对应关系，同一推理框架下的不同规模版本合并展示。</p>
 <div class="integration-scroll" role="region" aria-labelledby="integration-heading" tabindex="0"><table id="main-model-guardrails"><thead><tr><th scope="col">集成方</th><th scope="col">主模型</th><th scope="col">主模型用途</th><th scope="col">Guardrail 模型</th><th scope="col">审查用途</th><th scope="col">集成状态</th></tr></thead><tbody>
 <tr class="selected"><td>NVIDIA</td><td>Cosmos3-Edge / Nano / Super</td><td>世界仿真、图像视频生成</td><td><b>Qwen3Guard-Gen-0.6B</b></td><td>输入文本审查</td><td>生成推理默认集成<a class="refnum" href="#r22">[22]</a><a class="refnum" href="#r23">[23]</a><a class="refnum" href="#r35">[35]</a></td></tr>
 <tr class="selected"><td>Intel</td><td>Qwen2.5-Coder-14B-Instruct</td><td>代码生成、软件开发 Agent</td><td><b>Qwen3Guard-Gen-0.6B</b></td><td>输入请求审查</td><td>LiteLLM 虚拟密钥模式默认启用<a class="refnum" href="#r4">[4]</a><a class="refnum" href="#r24">[24]</a><a class="refnum" href="#r36">[36]</a></td></tr>
@@ -31,7 +30,6 @@
 <tr><td>Meta</td><td>Llama 3.2 Vision（11B / 90B）</td><td>图像理解、多模态问答</td><td>Llama Guard 3-11B-Vision</td><td>图文输入、文本输出审查</td><td>官方配套方案<a class="refnum" href="#r30">[30]</a><a class="refnum" href="#r31">[31]</a></td></tr>
 <tr><td>Meta</td><td>Llama 4 Scout / Maverick</td><td>多模态理解、文本生成与推理</td><td>Llama Guard 4-12B</td><td>文本与图像审查</td><td>官方配套方案<a class="refnum" href="#r32">[32]</a></td></tr>
 </tbody></table></div>
-<p class="refnote">注：Qwen3Guard 与 Qwen3Guard Pro 是阿里云百炼基于 Qwen3Guard 的商业安全审查服务版本。公开资料尚未披露它们与 0.6B、4B、8B 公开模型的对应关系。<a class="refnum" href="#r25">[25]</a><a class="refnum" href="#r33">[33]</a>Intel 负责部署集成，Qwen2.5-Coder-14B-Instruct 由 Qwen 团队开发。<a class="refnum" href="#r40">[40]</a>Meta 条目记录官方配套方案，实际生产部署需另行核实。</p>
 <h3>安全审查效果：F1 分数</h3>
 <p>评测数据集包含人工标注或已有标准标签的安全与不安全文本。模型给出安全判断后，与标准标签比较。<b>Precision（精确率）</b>衡量被判为不安全的样本中有多少确实不安全；<b>Recall（召回率）</b>衡量实际不安全的样本有多少被检出。F1 综合这两个指标，越接近 100% 越好，不等于准确率。</p>
 <div class="equation">F1 = 2 × Precision × Recall / (Precision + Recall)</div>
